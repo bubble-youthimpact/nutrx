@@ -399,6 +399,7 @@ document.addEventListener('securitypolicyviolation', function(e){
 });
 function openPdf(d){
   var url = asset(cleanUrl(d.url));
+  if (window.NutrxNative) { NutrxNative.openUrl(url); return; }  // Android app: open in the phone's browser / PDF viewer
   $('#pdfTitle').textContent = d.title;
   $('#pdfSub').textContent = d.category + ' · ' + d.subtitle;
   $('#pdfOpen').href = url; $('#pdfFallbackOpen').href = url;
@@ -633,6 +634,9 @@ var Account = (function(){
   function signInGoogle(){
     if (mode !== 'firebase') return Promise.reject({ code: 'not-configured' });
     if (!fb) return Promise.reject({ code: 'loading' });
+    if (window.NutrxNative && NutrxNative.googleIdToken) {   // Android app: Google blocks sign-in inside web views, so use the native account picker
+      return NutrxNative.googleIdToken().then(function(idToken){ return fb.A.signInWithCredential(fb.auth, fb.A.GoogleAuthProvider.credential(idToken)); });
+    }
     var prov = new fb.A.GoogleAuthProvider(); prov.setCustomParameters({ prompt: 'select_account' });
     return fb.A.signInWithPopup(fb.auth, prov);
   }
@@ -1124,6 +1128,7 @@ linkify(document);
 $$('[data-browser]').forEach(function(h){ browsers.push(makeBrowser(h)); });
 renderLegal();
 linkify(document);
+if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) { var nb = document.createElement('script'); nb.src = asset('assets/js/native.js'); document.head.appendChild(nb); }
 Account.init();
 route();
 })();
