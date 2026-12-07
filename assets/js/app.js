@@ -6,9 +6,11 @@ var IMAGES = {
   // Hero carousel slides. Each: { src, alt, href (optional: page the slide links to) }
   hero: [
     { src: 'assets/img/hero-series.webp', alt: 'NUTRX Series now released', href: '/series' },
-    { src: 'assets/img/hero-lab.webp', alt: 'Two scientists examining a sample in a lab' }
+    { src: 'assets/img/hero-lab.webp', alt: 'Two scientists examining a sample in a lab' },
+    { src: 'assets/img/hero-guide.webp', alt: 'NUTRX website guide', doc: 'guide', cta: 'Read the guide →' }   // opens the guide PDF in the pop-up
   ],
   heroInterval: 4000,      // ms between slides
+  guide: { title: 'NUTRX Guide', category: 'Guide', subtitle: 'How to use the Nutrx website', url: 'assets/guide/NUTRX_Intro_Promo_Guide.pdf', thumb: 'assets/img/hero-guide.webp' },   // PDF shown by the guide slide
   service: 'assets/img/our-service.webp',   // "Our Service" image (home)
   story: 'assets/img/our-story.webp',       // "Our Story" image (about)
   founder: 'assets/img/joan-kim.webp',   // Joan Kim headshot
@@ -1088,8 +1090,13 @@ function buildCarousel(){
   var track = document.createElement('div'); track.className = 'track'; c.appendChild(track);
   slides.forEach(function(sl, i){
     if (typeof sl === 'string') sl = { src: sl };
-    var s = document.createElement(sl.href ? 'a' : 'div'); s.className = 'slide';
+    var s = document.createElement(sl.href || sl.doc ? 'a' : 'div'); s.className = 'slide';
     if (sl.href){ s.href = sl.href; s.setAttribute('aria-label', sl.alt || 'Open'); }
+    if (sl.doc){   // opens the PDF pop-up, same as an article in the NUTRX Series
+      s.setAttribute('href', '#guide'); s.setAttribute('role', 'button'); s.setAttribute('aria-label', sl.alt || 'Open the guide');   // '#guide' so the internal-link handler leaves it alone
+      s.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); openPdf(IMAGES.guide); });
+    }
+    if (sl.href || sl.doc) s.setAttribute('data-cta', sl.cta || 'View the series →');
     var ph = document.createElement('div'); s.appendChild(ph); fillImageSlot(ph, sl.src, sl.alt || ('Hero image '+(i+1)));
     track.appendChild(s);
   });

@@ -123,7 +123,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .carousel .slide{flex:0 0 100%;height:100%;position:relative;display:block}
 .carousel .slide img{width:100%;height:100%;object-fit:cover}
 .carousel a.slide{cursor:pointer}
-.carousel a.slide::after{content:"View the series →";position:absolute;right:16px;bottom:16px;background:rgba(255,255,255,.95);color:var(--teal);font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;box-shadow:var(--shadow);opacity:0;transform:translateY(6px);transition:all .2s}
+.carousel a.slide::after{content:attr(data-cta);position:absolute;right:16px;bottom:16px;background:rgba(255,255,255,.95);color:var(--teal);font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;box-shadow:var(--shadow);opacity:0;transform:translateY(6px);transition:all .2s}
 .carousel a.slide:hover::after,.carousel a.slide:focus-visible::after{opacity:1;transform:none}
 .carousel .slide .ph{position:absolute;inset:0}
 .dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2}
