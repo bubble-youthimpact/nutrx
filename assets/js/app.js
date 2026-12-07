@@ -5,9 +5,9 @@
 var IMAGES = {
   // Hero carousel slides. Each: { src, alt, href (optional: page the slide links to) }
   hero: [
+    { src: 'assets/img/hero-guide.webp', alt: 'NUTRX website guide', doc: 'guide', cta: 'Read the guide →' },   // opens the guide PDF in the pop-up
     { src: 'assets/img/hero-series.webp', alt: 'NUTRX Series now released', href: '/series' },
-    { src: 'assets/img/hero-lab.webp', alt: 'Two scientists examining a sample in a lab' },
-    { src: 'assets/img/hero-guide.webp', alt: 'NUTRX website guide', doc: 'guide', cta: 'Read the guide →' }   // opens the guide PDF in the pop-up
+    { src: 'assets/img/hero-lab.webp', alt: 'Two scientists examining a sample in a lab' }
   ],
   heroInterval: 4000,      // ms between slides
   guide: { title: 'NUTRX Guide', category: 'Guide', subtitle: 'How to use the Nutrx website', url: 'assets/guide/NUTRX_Intro_Promo_Guide.pdf', thumb: 'assets/img/hero-guide.webp' },   // PDF shown by the guide slide
