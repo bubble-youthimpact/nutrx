@@ -373,7 +373,26 @@ function docCard(d, opts){
   el.innerHTML = '<div class="doc-thumb"><img src="'+esc(asset(d.thumb))+'" alt="'+esc(d.title)+' cover" loading="lazy"><span class="doc-cat" style="background:'+esc(d.color)+'">'+esc(d.category)+'</span><span class="doc-badge">'+icon('doc',2.4)+esc(opts.badge)+'</span><div class="doc-ov"><span>'+esc(opts.overlay)+'</span></div></div>' +
     '<div class="doc-body"><h3>'+esc(d.title)+'</h3><p>'+esc(d.subtitle)+'</p>'+(opts.date?'<time>'+esc(fmtDate(d.date))+'</time>':'')+'</div>';
   el.addEventListener('click', opts.onClick);
+  if (typeof SOURCES !== 'undefined' && SOURCES[d.key]) {
+    var sb = document.createElement('span');
+    sb.className = 'doc-src'; sb.setAttribute('role','button'); sb.tabIndex = 0;
+    sb.innerHTML = icon('doc',2) + 'Sources (' + SOURCES[d.key].length + ')';
+    var go = function(e){ e.stopPropagation(); e.preventDefault(); openSources(d); };
+    sb.addEventListener('click', go);
+    sb.addEventListener('keydown', function(e){ if (e.key==='Enter' || e.key===' ') go(e); });
+    el.querySelector('.doc-body').appendChild(sb);
+  }
   return el;
+}
+function openSources(d){
+  var list = (typeof SOURCES !== 'undefined' && SOURCES[d.key]) || [];
+  $('#srcTitle').textContent = 'Sources: ' + d.title;
+  $('#srcSub').textContent = 'References for this article';
+  $('#srcList').innerHTML = list.map(function(s){
+    var host = ''; try { host = new URL(s.url).hostname.replace(/^www\./,''); } catch(e){}
+    return '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer"><span class="src-t">'+esc(s.label)+'</span><span class="src-h">'+esc(host)+'</span></a></li>';
+  }).join('');
+  openModal('srcOverlay');
 }
 function showSeries(cat){
   seriesGrid.innerHTML = '';
@@ -391,6 +410,7 @@ function showSeries(cat){
       .forEach(function(d){ seriesGrid.appendChild(docCard(d, { badge: 'PDF', overlay: 'Read article', date: true, onClick: function(){ openPdf(d); } })); });
   }
 }
+var pdfSrcBtn = $('#pdfSources'); if (pdfSrcBtn) pdfSrcBtn.addEventListener('click', function(){ if (pdfCur) openSources(pdfCur); });
 $('#seriesBack').addEventListener('click', function(){ navigate('/series'); });
 
 /* PDF popup */
@@ -399,7 +419,9 @@ function showPdfFallback(){ clearTimeout(pdfTimer); $('#pdfLoading').style.displ
 document.addEventListener('securitypolicyviolation', function(e){
   if (e.violatedDirective && /frame-src|child-src|default-src/.test(e.violatedDirective) && /bubble|pdf/i.test(e.blockedURI||'')) { pdfBlocked = true; showPdfFallback(); }
 });
+var pdfCur = null;
 function openPdf(d){
+  pdfCur = d;
   var url = asset(cleanUrl(d.url));
   if (window.NutrxNative) { NutrxNative.openUrl(url); return; }  // Android app: open in the phone's browser / PDF viewer
   $('#pdfTitle').textContent = d.title;
