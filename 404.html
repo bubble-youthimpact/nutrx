@@ -101,7 +101,7 @@
         <div class="hero-trust">
           <span data-icon-before="check"><span><b data-count="verified"></b> verified products</span></span>
           <span data-icon-before="check"><span><b data-count="fake"></b> recalls tracked</span></span>
-          <span data-icon-before="check">Sourced from FDA, FTC &amp; NIH</span>
+          <span data-icon-before="check">Sourced from FDA, FTC &amp; NIH · <a href="#" data-refs class="ref-link">See sources</a></span>
         </div>
       </div>
       <div class="hero-media">
@@ -203,18 +203,21 @@
 <section class="view" data-view="verified">
   <div class="page-hero"><div class="wrap"><div class="band"><span class="eyebrow">Checked against evidence</span><h1>Verified Products</h1><p>Products with documented ingredients, functions and cautions — plus what we still don’t know.</p></div></div></div>
   <div class="section-sm"><div class="wrap" data-browser="verified"></div></div>
+  <div class="wrap"><p class="ref-note">Information is compiled from public sources (FDA, FTC, NIH, published studies); each product lists its sources. <a href="#" data-refs class="ref-link">Sources &amp; references</a> · Educational only, not medical advice.</p></div>
 </section>
 
 <!-- ================= FAKE ================= -->
 <section class="view" data-view="fake">
   <div class="page-hero"><div class="wrap"><div class="band"><span class="eyebrow">Recalls &amp; false claims</span><h1>Fake Products</h1><p>Recalled, tainted or deceptively marketed products — what they claimed, what went wrong, and how it was resolved.</p></div></div></div>
   <div class="section-sm"><div class="wrap" data-browser="fake"></div></div>
+  <div class="wrap"><p class="ref-note">Information is compiled from public sources (FDA, FTC, NIH, published studies); each product lists its sources. <a href="#" data-refs class="ref-link">Sources &amp; references</a> · Educational only, not medical advice.</p></div>
 </section>
 
 <!-- ================= SUGGESTIONS / COMPARE ================= -->
 <section class="view" data-view="suggestions">
   <div class="page-hero"><div class="wrap"><div class="band"><span class="eyebrow">Side by side</span><h1>Compare &amp; Suggestions</h1><p>Select two to four products to compare their claims, cautions and sources.</p></div></div></div>
   <div class="section-sm"><div class="wrap" data-browser="compare"></div></div>
+  <div class="wrap"><p class="ref-note">Information is compiled from public sources (FDA, FTC, NIH, published studies); each product lists its sources. <a href="#" data-refs class="ref-link">Sources &amp; references</a> · Educational only, not medical advice.</p></div>
 </section>
 
 <!-- ================= SUBMIT ================= -->
@@ -263,6 +266,7 @@
         <h2 id="seriesHeading"></h2>
       </div>
       <div class="series-grid" id="seriesGrid"></div>
+      <p class="series-src-note">Health and medical information in the Series is summarized from authoritative sources. Tap <b>Sources</b> on any article to see links to the original references (NIH, FTC, court records, peer-reviewed journals).</p>
     </div>
   </div>
   <div class="section" style="padding-top:24px">
@@ -513,7 +517,7 @@
     <div class="footer-top">
       <div><a class="brand" href="/"><span data-logo></span>Nutrx</a><p>Dismantling health misinformation — so every health claim earns our trust.</p></div>
       <div><h4>Products</h4><ul><li><a href="/verified-products">Verified Products</a></li><li><a href="/fake-products">Fake / Recalled</a></li><li><a href="/suggestions">Compare</a></li><li><a href="/submit-product">Submit for Review</a></li></ul></div>
-      <div><h4>Learn</h4><ul><li><a href="/series">NUTRX Series</a></li><li><a href="/team">About &amp; Team</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="/series">NUTRX Series</a></li><li><a href="#" data-refs>Sources &amp; references</a></li><li><a href="/team">About &amp; Team</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="/contact">Send a message</a></li><li><a href="/submit-product">Report a product</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li></ul></div>
     </div>
     <div class="footer-bottom"><span>© <span id="year"></span> Nutrx. All rights reserved.</span><nav class="footer-legal" aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></nav><span>Information is for education only and is not medical advice.</span></div>
@@ -535,11 +539,33 @@
   </div>
 </div>
 
+<div class="overlay" id="refOverlay" role="dialog" aria-modal="true" aria-labelledby="refTitle">
+  <div class="modal narrow">
+    <div class="modal-head"><div><h2 id="refTitle">Sources &amp; references</h2><p class="sub">Where Nutrx product information comes from</p></div><button class="x" data-close aria-label="Close"><span data-icon="x"></span></button></div>
+    <div class="modal-body">
+      <p class="src-note" style="margin:0 0 6px">Product pages summarize public information from regulators and research bodies. Each product also lists its own source links where available. These are the main references behind Nutrx:</p>
+      <ul class="src-list" id="refList"></ul>
+      <p class="src-note"><b>Not medical advice.</b> Nutrx provides educational information only and does not diagnose, treat or prevent any condition. Talk to a doctor or pharmacist before starting, changing or stopping any supplement or medicine, especially if you are pregnant, nursing, have a medical condition or take medication. If you have a bad reaction, stop using the product and seek medical care.</p>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="srcOverlay" role="dialog" aria-modal="true" aria-labelledby="srcTitle">
+  <div class="modal narrow">
+    <div class="modal-head"><div><h2 id="srcTitle">Sources</h2><p class="sub" id="srcSub"></p></div><button class="x" data-close aria-label="Close"><span data-icon="x"></span></button></div>
+    <div class="modal-body">
+      <ul class="src-list" id="srcList"></ul>
+      <p class="src-note">Links open the original source (NIH, FTC, courts, journals). NUTRX articles are educational summaries and are not medical advice. Ask a doctor or pharmacist before starting a supplement. The NUTRX Rating (A to D) is NUTRX's own editorial framework, not an official grade.</p>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="pdfOverlay" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
   <div class="modal pdf">
     <div class="pdf-head">
       <div class="t"><h2 id="pdfTitle"></h2><p id="pdfSub"></p></div>
       <a class="btn btn-ghost btn-sm" id="pdfOpen" href="#" target="_blank" rel="noopener noreferrer"><span data-icon="external"></span><span class="lbl">Open in new tab</span></a>
+      <button class="btn btn-ghost btn-sm" id="pdfSources" type="button"><span class="lbl">Sources</span></button>
       <button class="x" data-close aria-label="Close"><span data-icon="x"></span></button>
     </div>
     <div class="pdf-body">

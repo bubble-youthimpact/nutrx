@@ -702,3 +702,9 @@ textarea.input{min-height:140px;resize:vertical}
 .src-h{font-size:13px;color:var(--muted);word-break:break-all}
 .src-note{margin:16px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
 .series-src-note{margin:22px auto 0;max-width:720px;text-align:center;font-size:14px;line-height:1.5;color:var(--muted)}
+
+.ref-link{color:var(--teal);font-weight:600;text-decoration:underline}
+.ref-note{margin:18px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.det-src{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.det-src>b{display:block;margin-bottom:8px;font-size:14px}
+.det-src .links{margin-top:0}

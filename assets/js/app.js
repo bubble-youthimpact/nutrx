@@ -203,10 +203,35 @@ function openDetail(p){
   var body = $('#detailBody');
   body.innerHTML =
     '<div class="det-top"><div class="det-img" id="detImg"></div><div class="det-summary"><div class="k">'+(v?'At a glance':'What went wrong')+'</div><p>'+esc(summary||'')+'</p>'+(datesHTML?'<div class="det-dates">'+datesHTML+'</div>':'')+'</div></div>' +
-    (rows?'<div class="rows">'+rows+'</div>':'') + linksHTML(p);
+    (rows?'<div class="rows">'+rows+'</div>':'') + '<div class="det-src"><b>Sources</b>' + (linksHTML(p) || '<p class="src-text">No product-specific link is listed yet.</p>') + '<p class="src-note" style="margin:10px 0 0">Compiled from public information (FDA, FTC, NIH, published studies). <a href="#" data-refs class="ref-link">Sources &amp; references</a>. Educational only, not medical advice.</p></div>';
   productImage($('#detImg'), p, true);
   openModal('detailOverlay');
 }
+
+
+/* ---------- General sources & references (FDA / FTC / NIH) ---------- */
+var REFS = [
+  {label:'FDA Health Fraud Product Database (unapproved products and violations)', url:'https://www.fda.gov/consumers/health-fraud-scams/health-fraud-product-database'},
+  {label:'FDA Recalls, Market Withdrawals & Safety Alerts', url:'https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts'},
+  {label:'FDA: Information for Consumers on Using Dietary Supplements', url:'https://www.fda.gov/food/dietarysupplements/usingdietarysupplements/'},
+  {label:'FDA 101: Dietary Supplements', url:'https://www.fda.gov/consumers/consumer-updates/fda-101-dietary-supplements'},
+  {label:'FTC: Dietary supplements (consumer advice)', url:'https://www.consumer.ftc.gov/articles/dietary-supplements'},
+  {label:'NIH Office of Dietary Supplements: Dietary Supplements, What You Need to Know', url:'https://ods.od.nih.gov/factsheets/WYNTK-Consumer/'},
+  {label:'NIH Office of Dietary Supplements: Fact sheets on supplements and ingredients', url:'https://ods.od.nih.gov/factsheets/list-all/'},
+  {label:'NIH Dietary Supplement Label Database (DSLD)', url:'https://ods.od.nih.gov/Research/Dietary_Supplement_Label_Database/'}
+];
+function openRefs(){
+  var l = $('#refList'); if (!l) return;
+  l.innerHTML = REFS.map(function(s){
+    var host = ''; try { host = new URL(s.url).hostname.replace(/^www\./,''); } catch(e){}
+    return '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer"><span class="src-t">'+esc(s.label)+'</span><span class="src-h">'+esc(host)+'</span></a></li>';
+  }).join('');
+  openModal('refOverlay');
+}
+document.addEventListener('click', function(e){
+  var t = e.target.closest && e.target.closest('[data-refs]');
+  if (!t) return; e.preventDefault(); e.stopPropagation(); openRefs();
+}, true);
 
 /* ---------- Compare state ---------- */
 var selected = [];
@@ -258,6 +283,7 @@ function openCompare(list){
   row('Articles', function(p){ return linkCell(p.articlesLink, 'View source'); });
   row('Video Review', function(p){ return linkCell(p.youtubeLink, 'Watch'); });
   h += '</tbody></table>';
+  h += '<p class="src-note" style="margin-top:14px">Compiled from public information (FDA, FTC, NIH, published studies). <a href="#" data-refs class="ref-link">Sources &amp; references</a>. Educational only, not medical advice.</p>';
   var body = $('#cmpBody'); body.innerHTML = h;
   $('#cmpSub').textContent = cmpList ? 'Your ' + items.length + ' favorites, side by side' : items.length + ' products side by side';
   $$('[data-cimg]', body).forEach(function(el){ productImage(el, byId(+el.getAttribute('data-cimg')), false); });
