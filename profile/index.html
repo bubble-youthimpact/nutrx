@@ -263,6 +263,7 @@
         <h2 id="seriesHeading"></h2>
       </div>
       <div class="series-grid" id="seriesGrid"></div>
+      <p class="series-src-note">Health and medical information in the Series is summarized from authoritative sources. Tap <b>Sources</b> on any article to see links to the original references (NIH, FTC, court records, peer-reviewed journals).</p>
     </div>
   </div>
   <div class="section" style="padding-top:24px">
@@ -535,11 +536,22 @@
   </div>
 </div>
 
+<div class="overlay" id="srcOverlay" role="dialog" aria-modal="true" aria-labelledby="srcTitle">
+  <div class="modal narrow">
+    <div class="modal-head"><div><h2 id="srcTitle">Sources</h2><p class="sub" id="srcSub"></p></div><button class="x" data-close aria-label="Close"><span data-icon="x"></span></button></div>
+    <div class="modal-body">
+      <ul class="src-list" id="srcList"></ul>
+      <p class="src-note">Links open the original source (NIH, FTC, courts, journals). NUTRX articles are educational summaries and are not medical advice. Ask a doctor or pharmacist before starting a supplement. The NUTRX Rating (A to D) is NUTRX's own editorial framework, not an official grade.</p>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="pdfOverlay" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
   <div class="modal pdf">
     <div class="pdf-head">
       <div class="t"><h2 id="pdfTitle"></h2><p id="pdfSub"></p></div>
       <a class="btn btn-ghost btn-sm" id="pdfOpen" href="#" target="_blank" rel="noopener noreferrer"><span data-icon="external"></span><span class="lbl">Open in new tab</span></a>
+      <button class="btn btn-ghost btn-sm" id="pdfSources" type="button"><span class="lbl">Sources</span></button>
       <button class="x" data-close aria-label="Close"><span data-icon="x"></span></button>
     </div>
     <div class="pdf-body">
