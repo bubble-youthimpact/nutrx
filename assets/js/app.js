@@ -215,8 +215,8 @@ var REFS = [
   {label:'FDA Recalls, Market Withdrawals & Safety Alerts', url:'https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts'},
   {label:'FDA: Information for Consumers on Using Dietary Supplements', url:'https://www.fda.gov/food/dietarysupplements/usingdietarysupplements/'},
   {label:'FDA 101: Dietary Supplements', url:'https://www.fda.gov/consumers/consumer-updates/fda-101-dietary-supplements'},
-  {label:'FTC: Dietary supplements (consumer advice)', url:'https://www.consumer.ftc.gov/articles/dietary-supplements'},
-  {label:'NIH Office of Dietary Supplements: Dietary Supplements, What You Need to Know', url:'https://ods.od.nih.gov/factsheets/WYNTK-Consumer/'},
+  {label:'FTC: Health Products Compliance Guidance (rules for supplement and health claims)', url:'https://www.ftc.gov/business-guidance/resources/dietary-supplements-advertising-guide-industry'},
+  {label:'NIH Office of Dietary Supplements: Dietary Supplements, What You Need to Know', url:'https://ods.od.nih.gov/factsheets/WYNtk-Consumer/'},
   {label:'NIH Office of Dietary Supplements: Fact sheets on supplements and ingredients', url:'https://ods.od.nih.gov/factsheets/list-all/'},
   {label:'NIH Dietary Supplement Label Database (DSLD)', url:'https://ods.od.nih.gov/Research/Dietary_Supplement_Label_Database/'}
 ];
